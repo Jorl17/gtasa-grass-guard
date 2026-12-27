@@ -24,11 +24,11 @@ I normally install my whole game with [App Recipes](https://github.com/Jorl17/ap
 
 ## How it works
 
-**The problem.** Proper Shaders has a list with one entry for each grass model (a `std::vector`). Before grass is drawn, a pointer to the entry of each model is stored, and new models are added to the list. When the list is full, adding one moves the list to other memory. The pointers from before then lead to freed memory, and the game can crash.
+**The problem.** [Proper Shaders](https://www.patreon.com/djjr) has a list with one entry for each grass model (a `std::vector`). Before grass is drawn, a pointer to the entry of each model is stored, and new models are added to the list. When the list is full, adding one moves the list to other memory. The pointers from before then lead to freed memory, and the game can crash.
 
-**The fix.** Before the first frame, we reserve space for 113 models, so the list does not have to move. 113 entries are 4068 bytes. From 4096 bytes on, Proper Shaders frees memory in a way that does not fit the block that we reserve, so we stay below that size.
+**The fix.** Before the first frame, we reserve space for 113 models, so the list does not have to move. 113 entries are 4068 bytes. From 4096 bytes on, [Proper Shaders](https://www.patreon.com/djjr) frees memory in a way that does not fit the block that we reserve, so we stay below that size.
 
-We make the change only in the build of Proper Shaders that is listed above.
+We make the change only in the build of [Proper Shaders](https://www.patreon.com/djjr) that is listed above.
 
 ### Addresses in gta_sa.exe 1.0 US
 
@@ -50,7 +50,7 @@ The offsets count from the start of the loaded file:
 
 ## Build and tests
 
-Put the `bin` folder of llvm-mingw in `PATH` and run this in a shell such as Git Bash:
+Put the `bin` folder of [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) in `PATH` and run this in a shell such as [Git Bash](https://git-scm.com/downloads):
 
     sh build.sh
 
